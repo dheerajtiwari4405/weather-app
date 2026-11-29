@@ -1,20 +1,141 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Simple Weather App</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyPulse — Live Rocket Clock &amp; Weather</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Sliding Title Bar -->
+    <div class="ticker-bar" aria-label="Sliding weather title">
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>🚀 SKYPULSE LIVE WEATHER &amp; ROCKET CLOCK</span>
+          <span>•</span>
+          <span>REAL-TIME GPS &amp; CITY FORECAST</span>
+          <span>•</span>
+          <span>7-DAY WEEKLY OUTLOOK</span>
+          <span>•</span>
+          <span>INSTANT ERROR ALERTS</span>
+        </div>
+        <div class="ticker-content" aria-hidden="true">
+          <span>🚀 SKYPULSE LIVE WEATHER &amp; ROCKET CLOCK</span>
+          <span>•</span>
+          <span>REAL-TIME GPS &amp; CITY FORECAST</span>
+          <span>•</span>
+          <span>7-DAY WEEKLY OUTLOOK</span>
+          <span>•</span>
+          <span>INSTANT ERROR ALERTS</span>
+        </div>
+      </div>
+    </div>
 
-  <div class="container">
-    <h2>See Weather of Any City</h2>
-    <input type="text" id="cityInput" placeholder="Type here city name...">
-    <br>
-    <button id="searchBtn">Search</button>
-    <div id="result"></div>
-  </div>
+    <div class="app-wrapper">
+      <header class="app-header">
+        <h1>SkyPulse Weather</h1>
 
-<script src="script.js"></script>
+        <!-- Always-visible Live Rocket Digit Clock -->
+        <div class="live-clock-panel" aria-live="polite">
+          <div class="clock-meta">
+            <span id="clockLocationLabel" class="clock-location"
+              >Local Time (GPS / Device)</span
+            >
+            <span id="liveDateLabel" class="clock-date">--</span>
+          </div>
+          <div
+            id="rocketClock"
+            class="rocket-clock"
+            aria-label="Animated digital clock"
+          ></div>
+        </div>
+      </header>
 
-</body>
+      <section class="search-panel" aria-label="City and GPS search">
+        <div class="search-row">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name (e.g. Nagpur, Tokyo, London)..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchBtn" class="btn btn-primary">
+            Search
+          </button>
+          <button
+            type="button"
+            id="locationBtn"
+            class="btn btn-secondary"
+            title="Use current GPS location"
+          >
+            📍 My GPS
+          </button>
+        </div>
+        <div id="errorBox" class="error-box hidden" role="alert"></div>
+      </section>
+
+      <div id="loadingBox" class="loading-box hidden">
+        <div class="spinner"></div>
+        <p id="loadingText">Fetching latest weather data...</p>
+      </div>
+
+      <main id="weatherContent" class="weather-content hidden">
+        <!-- Current Weather Box -->
+        <section class="current-card" aria-label="Current weather">
+          <div class="current-top">
+            <div>
+              <h2 id="cityName" class="city-title">--</h2>
+              <p id="dateTimeDisplay" class="datetime-text">--</p>
+            </div>
+            <span id="weatherBadge" class="weather-badge">--</span>
+          </div>
+
+          <div class="current-main">
+            <div class="temp-group">
+              <img
+                id="currentIcon"
+                src=""
+                alt="Weather icon"
+                class="current-icon"
+              />
+              <div>
+                <div id="currentTemp" class="current-temp">--°C</div>
+                <div id="currentDesc" class="current-desc">--</div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-label">Feels Like</span>
+                <span id="feelsLike" class="metric-value">--°C</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Humidity</span>
+                <span id="humidity" class="metric-value">--%</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Wind Speed</span>
+                <span id="windSpeed" class="metric-value">-- km/h</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Pressure</span>
+                <span id="pressure" class="metric-value">-- hPa</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7-Day Forecast Section -->
+        <section class="forecast-section" aria-label="7-day forecast">
+          <div class="section-header">
+            <h3>7-Day Forecast</h3>
+            <span id="forecastNote" class="forecast-note">Daily outlook</span>
+          </div>
+          <div id="forecastGrid" class="forecast-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>
